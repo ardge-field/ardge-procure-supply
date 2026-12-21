@@ -1,6 +1,8 @@
 ---
-// 頁首：沿用 ARDGE 官網導覽（產品 / 解決方案 / 關於我們 / 購買通路 / 語言），末端新增「共同供應契約專區」
+// 頁首：沿用 ARDGE 官網導覽（產品 / 解決方案 / 支援 / 關於我們 / 購買通路 / 語言；2026-12-21 對照），末端新增「共同供應契約專區」
 const site = 'https://www.ardge.com';
+const url = (h: string) => (h.startsWith('http') ? h : `${site}${h}`);
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 const products = [
   ['/zh/products/arx-100', 'ARX-100', '邊緣 AI 伺服器'],
   ['/zh/products/varx-series', 'vARX 系列', '私有 GPU 雲平台'],
@@ -9,15 +11,22 @@ const products = [
 ];
 const solutions = [
   ['/zh/solutions/doclake', 'DOC-100', '私有海量智慧平台'],
+  ['/zh/solutions/tribo', 'Tribo', '企業私有 AI 通訊協作平台'],
   ['/zh/solutions/ai-data-preprocessing', 'AI 資料前處理引擎', '本地端文件解析與向量化'],
   ['/zh/solutions/private-intelligent-video-search', '私有智慧影片搜尋', '跨企業影音資料的語意搜尋'],
   ['/zh/solutions/knowledge-management-appliance', '知識管理設備', '私有、對話式 AI 知識庫'],
   ['/zh/solutions/private-ai-foundation-for-isv-partners', 'ISV 夥伴私有 AI 基礎平台', '為 ISV 與 SaaS 廠商提供一站式私有 AI 部署'],
 ];
+const support = [
+  ['https://docs.ardge.com/zh-tw', 'ARX OS 使用者指南'],
+  ['https://docs.ardge.com/zh-tw/knowledge/overview', '知識中心'],
+  ['/zh/resources', '資源中心'],
+  ['https://docs.developer.ardge.com/zh-tw/guide/overview', '開發者指南'],
+  ['/zh/software/ardge-finder', 'ARDGE Finder'],
+];
 const about = [
   ['/zh#team', '關於 ARDGE'],
   ['/zh/newsroom', '最新消息'],
-  ['/zh/resources', '資源中心'],
   ['/zh/contact', '聯絡我們'],
 ];
 ---
@@ -44,6 +53,15 @@ const about = [
           <div class="menu">
             {solutions.map(([href, t, d]) => (
               <a href={`${site}${href}`}><strong>{t}</strong><span>{d}</span></a>
+            ))}
+          </div>
+        </div>
+
+        <div class="nav-item has-menu">
+          <span class="nav-link" tabindex="0">支援 <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8L18 9.4z" /></svg></span>
+          <div class="menu menu-sm">
+            {support.map(([href, t]) => (
+              <a href={url(href)} {...ext(href)}><strong>{t}</strong></a>
             ))}
           </div>
         </div>
@@ -86,6 +104,8 @@ const about = [
     {products.map(([href, t]) => <a href={`${site}${href}`}>{t}</a>)}
     <p class="m-label">解決方案</p>
     {solutions.map(([href, t]) => <a href={`${site}${href}`}>{t}</a>)}
+    <p class="m-label">支援</p>
+    {support.map(([href, t]) => <a href={url(href)} {...ext(href)}>{t}</a>)}
     <p class="m-label">關於我們</p>
     {about.map(([href, t]) => <a href={`${site}${href}`}>{t}</a>)}
     <a class="m-top" href={`${site}/zh/where-to-buy`}>購買通路</a>

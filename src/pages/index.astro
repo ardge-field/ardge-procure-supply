@@ -3,8 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-// 上架品項 — 資料來源 ref/BOM_20261008.xlsx（輸入欄位）；不含價格、需求規格與驗收文件草稿
-const items = [
+// 上架品項 — 資料來源 uploads/公開徵求輸入資料欄位-ARDGE-Tribo_20261221.xlsx（輸入欄位）；不含價格、需求規格與驗收文件草稿
+// Tribo 授權人數依品項名稱（50／100 人）；BOM H 欄 20／50 人為誤植（使用者決定，2026-12-21）
+type Item = { sku: string; name: string; billing: string; pair: string; func: string; points?: string[] };
+const items: Item[] = [
   {
     sku: 'ARX-100-OS',
     name: 'ARX 圖形化本地端私有 AI 模型管理中心',
@@ -47,6 +49,38 @@ const items = [
     pair: '包含本地端 LLM；ARX-100-OS／PreciseMD-SW 依部署需求搭配',
     func: '針對 50 萬頁等級文件資料提供本地端海量文件智慧平台，整合文件前處理、OCR／Parsing、Markdown／AI-Ready Data、Indexing、全文關鍵字搜尋、RAG、智慧問答與文件來源引用。使用者可從大量文件快速找到相關內容，並透過自然語言查詢知識與核對回答來源。適用政府機關、公文與研究典藏、金融法遵、法律文件、高科技製造、技術手冊、教育機構及大型企業機敏文件庫。',
   },
+  {
+    sku: 'ARX Tribo Basic',
+    name: 'ARX Tribo Basic 本地端 AI 團隊通訊協作平台（50 人，一年訂閱）',
+    billing: '訂閱制（授權 1 年）',
+    pair: 'ARX-100-OS（ARX 圖形化本地端私有 AI 模型管理中心）',
+    func: '內建 AI 助理的團隊通訊協作平台，安裝於機關內部的 ARX 裝置。對話、檔案與 AI 運算都在裝置內處理，不使用外部 AI 服務。授權使用人數上限 50 人，以加入工作區的帳號計算。',
+    points: [
+      '團隊通訊：頻道、私訊、討論串、提及成員。',
+      '檔案：在對話中分享檔案，上傳時自動掃描病毒。',
+      '搜尋：搜尋訊息與檔案內容，支援 PDF、掃描 PDF、Word、PowerPoint。',
+      'AI 助理：在頻道以自然語言提問，依機關上傳的文件回答；文件支援 PDF、Word、Excel、CSV、TXT、Markdown、JSON 與圖片。',
+      '權限：頻道、檔案與搜尋結果依成員權限存取。',
+      '管理：安裝精靈、成員管理、知識庫管理後台、AI 模型設定。',
+      '介面：繁體中文、英文，以瀏覽器使用。',
+    ],
+  },
+  {
+    sku: 'ARX Tribo Pro',
+    name: 'ARX Tribo Pro 本地端 AI 團隊通訊協作平台（100 人，一年訂閱）',
+    billing: '訂閱制（授權 1 年）',
+    pair: 'ARX-100-OS（ARX 圖形化本地端私有 AI 模型管理中心）',
+    func: '內建 AI 助理的團隊通訊協作平台，安裝於機關內部的 ARX 裝置。對話、檔案與 AI 運算都在裝置內處理，不使用外部 AI 服務。授權使用人數上限 100 人，以加入工作區的帳號計算。',
+    points: [
+      '團隊通訊：頻道、私訊、討論串、提及成員。',
+      '檔案：在對話中分享檔案，上傳時自動掃描病毒。',
+      '搜尋：搜尋訊息與檔案內容，支援 PDF、掃描 PDF、Word、PowerPoint。',
+      'AI 助理：在頻道以自然語言提問，依機關上傳的文件回答；文件支援 PDF、Word、Excel、CSV、TXT、Markdown、JSON 與圖片。',
+      '權限：頻道、檔案與搜尋結果依成員權限存取。',
+      '管理：安裝精靈、成員管理、知識庫管理後台、AI 模型設定。',
+      '介面：繁體中文、英文，以瀏覽器使用。',
+    ],
+  },
 ];
 
 // 建議硬體規格 — ARDGE ARX-100 基礎版 AI 一體機（ARX-100-OS 部署環境）
@@ -80,7 +114,7 @@ const tabs = [
       <div class="wrap hero-inner">
         <p class="hero-kicker">政府採購共同供應契約</p>
         <h1>共同供應契約專區</h1>
-        <p class="hero-lede">ARDGE 於電腦軟體共同供應契約上架品項共 6 項，含本地端 AI 模型管理、文件資料前處理、私有知識問答、海量文件搜尋檢索與作業系統軟體維護，皆為本地端部署。</p>
+        <p class="hero-lede">ARDGE 於電腦軟體共同供應契約上架品項共 8 項，含本地端 AI 模型管理、文件資料前處理、私有知識問答、海量文件搜尋檢索、團隊通訊協作與作業系統軟體維護，皆為本地端部署。</p>
       </div>
     </section>
 
@@ -147,6 +181,11 @@ const tabs = [
               <p class="item-name">{it.name}</p>
               <h4 class="item-sub">產品功能規格</h4>
               <p class="item-func">{it.func}</p>
+              {it.points && (
+                <ol class="item-points">
+                  {it.points.map((p) => <li>{p}</li>)}
+                </ol>
+              )}
               <dl class="rows">
                 <div><dt>須搭配軟體品項</dt><dd>{it.pair}</dd></div>
               </dl>
@@ -537,6 +576,19 @@ const tabs = [
     font-size: 15px;
     line-height: 1.75;
     color: var(--fg-muted);
+  }
+
+  .item-points {
+    margin: 6px 0 0;
+    padding-left: 1.6em;
+    max-width: 72rem;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--fg-muted);
+  }
+
+  .item-points li {
+    padding-left: 0.2em;
   }
 
   .item-card .rows {

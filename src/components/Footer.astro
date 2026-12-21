@@ -1,6 +1,8 @@
 ---
-// 頁尾：與 ARDGE 官網頁尾一致（2026-10-10）
+// 頁尾：與 ARDGE 官網頁尾一致（2026-12-21）
 const site = 'https://www.ardge.com';
+const url = (h: string) => (h.startsWith('http') ? h : `${site}${h}`);
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 const cols = [
   {
     h: '產品',
@@ -15,6 +17,7 @@ const cols = [
     h: '解決方案',
     links: [
       ['/zh/solutions/doclake', 'DocLake'],
+      ['/zh/solutions/tribo', 'Tribo'],
       ['/zh/solutions/ai-data-preprocessing', 'AI 資料前處理'],
       ['/zh/solutions/private-intelligent-video-search', '私有影片搜尋'],
       ['/zh/solutions/knowledge-management-appliance', '知識管理'],
@@ -28,6 +31,7 @@ const cols = [
       ['/zh#team', '關於我們'],
       ['/zh/newsroom', '最新消息'],
       ['/zh/resources', '資源中心'],
+      ['https://docs.developer.ardge.com/zh-tw/guide/overview', '開發者指南'],
       ['/zh/contact', '聯絡我們'],
     ],
   },
@@ -44,15 +48,15 @@ const cols = [
       {cols.map((c) => (
         <div>
           <h4>{c.h}</h4>
-          {c.links.map(([href, t]) => <a href={`${site}${href}`}>{t}</a>)}
+          {c.links.map(([href, t]) => <a href={url(href)} {...ext(href)}>{t}</a>)}
         </div>
       ))}
     </div>
 
     <div class="footer-bottom">
       <div class="f-legal">
-        <a href={`${site}/zh/legal/private-privacy`}>隱私權政策</a>
-        <a href={`${site}/zh/legal/term-of-use-software`}>使用條款</a>
+        <a href={`${site}/zh/legal/privacy-policy`}>隱私權政策</a>
+        <a href={`${site}/zh/legal/terms-of-use`}>使用條款</a>
       </div>
       <span>Copyright © 2025-2026 ARDGE. 保留一切權利。</span>
     </div>
