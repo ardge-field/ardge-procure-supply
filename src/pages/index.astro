@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-// 上架品項 — 資料來源 uploads/公開徵求輸入資料欄位-ARDGE-Tribo_20261221.xlsx（輸入欄位）；不含價格、需求規格與驗收文件草稿
-// Tribo 授權人數依品項名稱（50／100 人）；BOM H 欄 20／50 人為誤植（使用者決定，2026-12-21）
+// 上架品項 — 資料來源 uploads/公開徵求輸入資料欄位-ARDGE-TRIBO_修正版.xlsx（輸入欄位；整理版 公開徵求輸入資料欄位-ARDGE-Tribo_20261221_v3.xlsx）；不含價格、需求規格與驗收文件草稿
+// Tribo 授權人數 50／100 人；品名與料號統一寫「ARX Tribo」（BOM 修正版寫 TRIBO，使用者決定，2026-12-21）
 type Item = { sku: string; name: string; billing: string; pair: string; func: string; points?: string[] };
 const items: Item[] = [
   {
@@ -32,7 +32,7 @@ const items: Item[] = [
     sku: 'ARX-100-OS-MA',
     name: '本地端作業系統軟體維護合約',
     billing: '訂閱制（授權 1 年）',
-    pair: '—',
+    pair: '須具備 ARX-100-OS 永久授權。',
     func: '提供 ARX OS 年度軟體維護，包括軟體版本更新、Bug Fix、安全性修正、ARX OS 相容性維護、基本遠端技術支援、系統升級建議及原廠知識庫／技術公告。不包含客製程式、新 APP、到場服務、資料整理、模型微調、大版本功能開發、第三方軟硬體費用及未列明的額外專案服務。V1.1 定位為次年度 OS 維護，不推定首年服務內容或 PreciseMD／ARGENT 維護包含於 OS MA。',
   },
   {
